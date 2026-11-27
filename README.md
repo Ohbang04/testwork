@@ -25,3 +25,11 @@
 ## 3.주요 진행사항
 - [x] 디자인 기획
 - [ ] 웹개발
+
+##4. 참고사항
+[홈페이지](https://github.com/Ohbang04/testwork/settings/pages)
+
+
+
+
+

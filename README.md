@@ -29,6 +29,12 @@
 ## 4. 참고사항
 [홈페이지](https://github.com/Ohbang04/testwork/settings/pages)
 
+## 5.코드처리사항
+ ```python
+ print("Hello World")
+arr[1,2,3,4,5]
+ ```
+
 
 
 

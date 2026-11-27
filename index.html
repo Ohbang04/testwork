@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Study Archive</title>
+
+<style>
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #202b3c;
+  --sub: #718096;
+  --primary: #4169e1;
+  --border: #e5eaf2;
+}
+
+body.dark {
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f9fafb;
+  --sub: #9ca3af;
+  --border: #374151;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Pretendard", "Noto Sans KR",
+    Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: .3s;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* 사이드바 */
+
+.sidebar {
+  width: 250px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 30px 20px;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 45px;
+}
+
+.menu-title {
+  font-size: 12px;
+  color: var(--sub);
+  margin: 25px 10px 12px;
+}
+
+.menu a {
+  display: block;
+  text-decoration: none;
+  color: var(--sub);
+  padding: 13px;
+  border-radius: 9px;
+  margin-bottom: 5px;
+  transition: .2s;
+}
+
+.menu a:hover,
+.menu a.active {
+  background: #eaf0ff;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+body.dark .menu a:hover,
+body.dark .menu a.active {
+  background: #303e5b;
+  color: #91aaff;
+}
+
+/* 메인 */
+
+.main {
+  flex: 1;
+  padding: 35px 45px;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.header h2 {
+  font-size: 23px;
+}
+
+.header-right {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 11px 15px;
+  border-radius: 9px;
+  color: var(--text);
+  width: 220px;
+}
+
+.theme-btn {
+  border: none;
+  background: var(--card);
+  color: var(--text);
+  padding: 11px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+/* 인트로 */
+
+.welcome {
+  background: linear-gradient(120deg,
+    #3158cf, #718cf4);
+  color: white;
+  border-radius: 18px;
+  padding: 38px;
+  margin-bottom: 30px;
+}
+
+.welcome small {
+  opacity: .8;
+  letter-spacing: 2px;
+}
+
+.welcome h1 {
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.welcome p {
+  opacity: .9;
+  line-height: 1.7;
+}
+
+/* 통계 */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.stat-card {
+  background: var(--card);
+  padding: 23px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.stat-card p {
+  color: var(--sub);
+  font-size: 14px;
+}
+
+.stat-card h2 {
+  font-size: 27px;
+  margin-top: 12px;
+}
+
+/* 섹션 */
+
+.section {
+  margin-bottom: 35px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  font-size: 19px;
+}
+
+/* 카테고리 */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.category {
+  background: var(--card);
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.category:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+.category .icon {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.category h3 {
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.category p {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+/* 노트 */
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.note {
+  background: var(--card);
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.note small {
+  color: var(--primary);
+}
+
+.note h3 {
+  margin: 12px 0;
+  font-size: 17px;
+}
+
+.note p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--sub);
+}
+
+.note .date {
+  margin-top: 17px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+/* 반응형 */
+
+@media(max-width: 900px) {
+  .sidebar {
+    width: 190px;
+  }
+
+  .main {
+    padding: 25px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 600px) {
+  .container {
+    display: block;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 18px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    margin-bottom: 15px;
+  }
+
+  .menu-title {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+
+  .menu a {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+
+  .main {
+    padding: 20px 15px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-right {
+    width: 100%;
+  }
+
+  .search {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .welcome {
+    padding: 25px;
+  }
+
+  .welcome h1 {
+    font-size: 23px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .categories,
+  .notes {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- 사이드바 -->
+  <aside class="sidebar">
+    <div class="logo">📘 MY STUDY</div>
+
+    <div class="menu-title">WORKSPACE</div>
+
+    <nav class="menu">
+      <a href="#home" class="active">🏠 홈</a>
+      <a href="#categories">📂 공부 분야</a>
+      <a href="#notes">📝 학습 노트</a>
+      <a href="#recent">🕒 최근 기록</a>
+    </nav>
+  </aside>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="main" id="home">
+
+    <header class="header">
+      <h2>나의 학습 공간</h2>
+
+      <div class="header-right">
+        <input
+          type="text"
+          class="search"
+          id="searchInput"
+          placeholder="공부 내용 검색..."
+        >
+
+        <button class="theme-btn" id="themeBtn">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- 인트로 -->
+    <section class="welcome">
+      <small>MY KNOWLEDGE SPACE</small>
+
+      <h1>배움은 기록이 되고,<br>
+      기록은 지식이 된다.</h1>
+
+      <p>
+        나만의 공부 기록과 생각을 정리하고<br>
+        매일 조금씩 성장하는 지식 공간입니다.
+      </p>
+    </section>
+
+    <!-- 통계 -->
+    <section class="stats">
+
+      <div class="stat-card">
+        <p>📚 전체 학습 노트</p>
+        <h2 id="noteCount">4개</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>📂 공부 분야</p>
+        <h2>4개</h2>
+      </div>
+
+      <div class="stat-card">
+        <p>🎯 학습 목표</p>
+        <h2>꾸준한 성장</h2>
+      </div>
+
+    </section>
+
+    <!-- 카테고리 -->
+    <section class="section" id="categories">
+
+      <div class="section-header">
+        <h2>공부 분야</h2>
+      </div>
+
+      <div class="categories">
+
+        <div class="category" data-category="IT">
+          <div class="icon">💻</div>
+          <h3>IT / 프로그래밍</h3>
+          <p>개발 및 기술 공부</p>
+        </div>
+
+        <div class="category" data-category="AI">
+          <div class="icon">🤖</div>
+          <h3>인공지능</h3>
+          <p>AI 및 머신러닝</p>
+        </div>
+
+        <div class="category" data-category="Study">
+          <div class="icon">📖</div>
+          <h3>일반 학습</h3>
+          <p>다양한 지식 정리</p>
+        </div>
+
+        <div class="category" data-category="Idea">
+          <div class="icon">💡</div>
+          <h3>아이디어</h3>
+          <p>생각 및 아이디어 기록</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 학습 노트 -->
+    <section class="section" id="notes">
+
+      <div class="section-header">
+        <h2>학습 노트</h2>
+      </div>
+
+      <div class="notes" id="noteList">
+
+        <article class="note" data-category="IT">
+          <small>IT / PROGRAMMING</small>
+          <h3>HTML과 CSS 기초</h3>
+          <p>
+            웹페이지의 구조와 디자인을 만드는
+            HTML, CSS의 기본 개념 정리
+          </p>
+          <div class="date">2026.11.25</div>
+        </article>
+
+        <article class="note" data-category="AI">
+          <small>ARTIFICIAL INTELLIGENCE</small>
+          <h3>인공지능 기본 개념</h3>
+          <p>
+            인공지능, 머신러닝, 딥러닝의
+            차이점과 주요 개념 정리
+          </p>
+          <div class="date">2026.11.24</div>
+        </article>
+
+        <article class="note" data-category="Study">
+          <small>GENERAL STUDY</small>
+          <h3>효율적인 공부 방법</h3>
+          <p>
+            기록과 복습을 통한 장기 기억
+            형성 방법 정리
+          </p>
+          <div class="date">2026.11.23</div>
+        </article>
+
+        <article class="note" data-category="Idea">
+          <small>IDEA</small>
+          <h3>개인 지식 아카이브</h3>
+          <p>
+            개인 공부 자료를 체계적으로
+            관리하기 위한 웹사이트 구상
+          </p>
+          <div class="date">2026.11.22</div>
+        </article>
+
+      </div>
+    </section>
+
+    <footer style="
+      text-align:center;
+      padding:30px;
+      color:var(--sub);
+      font-size:12px;
+    ">
+      MY STUDY ARCHIVE © 2026
+      <br><br>
+      Knowledge · Learning · Growth
+    </footer>
+
+  </main>
+</div>
+
+<script>
+// 다크모드
+const themeBtn = document.getElementById("themeBtn");
+
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  themeBtn.textContent =
+    document.body.classList.contains("dark")
+      ? "☀️"
+      : "🌙";
+});
+
+// 검색 기능
+const searchInput =
+  document.getElementById("searchInput");
+
+const notes =
+  document.querySelectorAll(".note");
+
+searchInput.addEventListener("input", () => {
+  const keyword =
+    searchInput.value.toLowerCase();
+
+  notes.forEach(note => {
+    const text = note.textContent.toLowerCase();
+
+    note.style.display =
+      text.includes(keyword) ? "block" : "none";
+  });
+});
+
+// 카테고리 필터
+const categories =
+  document.querySelectorAll(".category");
+
+categories.forEach(category => {
+  category.addEventListener("click", () => {
+
+    const selected =
+      category.dataset.category;
+
+    notes.forEach(note => {
+      note.style.display =
+        note.dataset.category === selected
+          ? "block"
+          : "none";
+    });
+
+    document.getElementById("notes")
+      .scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+// 로고 클릭 시 전체 노트 표시
+document.querySelector(".logo")
+  .addEventListener("click", () => {
+    notes.forEach(note => {
+      note.style.display = "block";
+    });
+    searchInput.value = "";
+  });
+
+</script>
+
+</body>
+</html>
